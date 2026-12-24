@@ -31,6 +31,8 @@
     <a class="ph" href="#work">work</a>
     <a class="ph" href="#play">play</a>
     <a class="ph" href="#beat">beat</a>
+    <a class="ph" href="#you">you</a>
+    <button class="ph" type="button" data-drive>drive</button>
     <button class="ph" id="slash" type="button">terminal <kbd>/</kbd></button>
   </nav>
 </header>
@@ -40,6 +42,7 @@
     <h1 class="sr">nivash</h1>
     <p class="big ph">i build <span id="word">games</span><i class="caret"></i></p>
     <p class="hint ph" id="hint">move your mouse. click to blow it up.</p>
+    <button class="btn ph take" type="button" data-drive>drive through this website</button>
   </section>
 
   <section id="about" class="about" data-scene="boat">
@@ -126,6 +129,20 @@
     </div>
   </section>
 
+  <section id="you" class="you" data-scene="dust">
+    <div class="col">
+      <h2 class="ph">you, but<br>in dots.</h2>
+      <p class="ph" id="ysay">turn on your camera and you're in here, live and in 3d. nothing gets uploaded, it all stays in your browser.</p>
+      <div class="acts">
+        <button class="btn ph" type="button" id="ycam" aria-pressed="false">use my camera</button>
+        <button class="btn ph" type="button" id="ypic">use a photo</button>
+        <button class="btn ph" type="button" id="yrec" aria-pressed="false">record 5 seconds</button>
+      </div>
+      <input type="file" id="yfile" accept="image/*" hidden>
+    </div>
+    <canvas id="clip" class="ph" aria-label="you, drawn in dots. click to blow it up."></canvas>
+  </section>
+
   <section id="term" class="termsec" data-scene="dust">
     <h2 class="ph">do not type<br>random commands.</h2>
     <div class="slot" id="slot">
@@ -148,6 +165,8 @@
   </section>
 </main>
 
+<canvas id="road" hidden></canvas>
+<div id="wrecked" role="status" hidden></div>
 <div id="stage" hidden></div>
 <div id="lights" hidden></div>
 <div id="flash" aria-hidden="true"></div>
@@ -162,5 +181,7 @@
 <script src="js/terminal.js"></script>
 <script src="js/beat.js"></script>
 <script src="js/now.js"></script>
+<script src="js/you.js"></script>
+<script src="js/drive.js"></script>
 </body>
 </html>

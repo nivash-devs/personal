@@ -37,7 +37,7 @@ canvas { display:block; }
 #nav nav > * { display:inline-block; padding:8px 0; color:var(--dim); transition:color .2s; }
 #nav nav > *:hover { color:var(--ink); }
 kbd { font:500 13px "Geist Mono",monospace; border:1px solid var(--line); border-radius:4px; padding:1px 7px; margin-left:4px; color:var(--ink); }
-@media (max-width:720px) { #nav nav a { display:none; } }
+@media (max-width:860px) { #nav nav a { display:none; } }
 @media (hover:none) { kbd { display:none; } }
 
 section { position:relative; padding:16vh var(--pad); }
@@ -130,6 +130,19 @@ output { font:800 38px/1 "Doto",monospace; margin-left:10px; font-variant-numeri
 .speed output { color:var(--ink); margin:0; min-width:2.2em; }
 @media (max-width:720px) { .beat .top { align-items:flex-start; } .beat .acts { order:1; } .beat .pads { order:2; } .pads { grid-template-columns:minmax(0,1fr); gap:18px; } .half, .half + .half { grid-template-columns:46px repeat(8,minmax(0,1fr)); gap:5px; } .half + .half .lab { display:block; } .lab { font-size:12px; } .speed { margin-left:0; } }
 #bstop { position:fixed; left:50%; bottom:20px; transform:translateX(-50%); z-index:25; background:var(--ink); color:var(--bg); border-radius:999px; padding:12px 24px; font-weight:600; }
+
+.you { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:4vw; align-items:center; min-height:100svh; padding-block:9vh 4vh; }
+#clip { justify-self:center; height:min(86svh,900px); aspect-ratio:9/16; border:1px solid var(--line); border-radius:12px; background:#050505; cursor:crosshair; }
+@media (max-width:860px) { .you { grid-template-columns:minmax(0,1fr); } #clip { order:-1; height:62svh; } }
+
+.take { position:absolute; right:var(--pad); bottom:15vh; z-index:2; }
+@media (max-width:720px) { .take { right:auto; left:var(--pad); bottom:18vh; } }
+#road { position:fixed; inset:0; width:100%; height:100%; z-index:30; touch-action:none; cursor:crosshair; }
+#wreck { position:absolute; left:0; top:0; width:0; height:0; z-index:3; }
+#wreck span { position:absolute; white-space:pre; will-change:transform; }
+#wrecked { position:fixed; left:var(--pad); bottom:24px; z-index:31; font:900 clamp(24px,3.4vw,46px)/1 "Doto",monospace; pointer-events:none; background:var(--bg); padding:8px 12px; margin-left:-12px; }
+.driving #nav, .driving #dot { opacity:0 !important; pointer-events:none; }
+.js .rv.still { transition:none; }
 
 .slot { margin-top:44px; max-width:1080px; height:min(54svh,480px); }
 .term { height:100%; display:flex; flex-direction:column; font:400 15px/1.55 "Geist Mono",monospace; text-transform:none; }

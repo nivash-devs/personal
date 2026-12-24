@@ -8,12 +8,13 @@
   addEventListener("wheel", lock, { passive: false }); addEventListener("touchmove", lock, { passive: false });
   const flash = () => { if (!NV.reduce) $("#flash").animate([{ opacity: 1 }, { opacity: 0 }], { duration: 700, easing: "ease-out" }); };
   function begin(fn) { NV.stopAll(); NV.busy = true; restore = fn; undo.hidden = false; }
+  NV.begin = begin; NV.matter = matter;
   NV.stopAll = () => { const r = restore; restore = null; undo.hidden = true; if (r) { NV.busy = false; r(); } };
   undo.onclick = () => NV.stopAll();
   addEventListener("keydown", (e) => { if (e.key === "Escape" && restore) { e.preventDefault(); NV.stopAll(); } });
 
   // ---------- gravity and nuke: every element becomes a real physics body
-  let lib; const matter = () => lib ||= new Promise((ok, no) => { const s = document.createElement("script"); s.src = "vendor/matter.min.js"; s.onload = () => ok(window.Matter); s.onerror = () => { lib = null; no(new Error("physics did not load")); }; document.head.append(s); });
+  let lib; function matter() { return lib ||= new Promise((ok, no) => { const s = document.createElement("script"); s.src = "vendor/matter.min.js"; s.onload = () => ok(window.Matter); s.onerror = () => { lib = null; no(new Error("physics did not load")); }; document.head.append(s); }); }
   async function physics(boom) {
     const M = await matter(), W = innerWidth, H = innerHeight, eng = M.Engine.create(), els = inView();
     let live = true, grab = null, held = null; const list = [];
