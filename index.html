@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>nivash</title>
+<meta name="description" content="i make games and apps, then post the whole build. there's a terminal on here that can destroy the page.">
+<meta name="theme-color" content="#050505">
+<meta property="og:title" content="nivash">
+<meta property="og:description" content="i make games and apps. there's a terminal on here that can destroy the page.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://nivash-devs.github.io/">
+<meta property="og:image" content="https://nivash-devs.github.io/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script>document.documentElement.className = "js";</script>
+</head>
+<body>
+
+<canvas id="gl" aria-hidden="true"></canvas>
+<div id="boot" aria-hidden="true"><b id="count">0</b></div>
+<div id="dot" aria-hidden="true"></div>
+
+<header id="nav">
+  <a class="ph" href="#top">nivash</a>
+  <nav aria-label="sections">
+    <a class="ph" href="#cube">cube</a>
+    <a class="ph" href="#sync">gamesync</a>
+    <a class="ph" href="#work">work</a>
+    <a class="ph" href="#play">play</a>
+    <button class="ph" id="slash" type="button">terminal <kbd>/</kbd></button>
+  </nav>
+</header>
+
+<main id="page">
+  <section id="top" class="hero" data-scene="name">
+    <h1 class="sr">nivash</h1>
+    <p class="big ph">i build <span id="word">games</span><i class="caret"></i></p>
+    <p class="hint ph" id="hint">move your mouse. click to blow it up.</p>
+  </section>
+
+  <section id="about" class="about" data-scene="boat">
+    <div class="col">
+      <h2 class="ph">one person.<br>ships anyway.</h2>
+      <p class="ph">i'm 14. i make games and apps, then post the whole build in public. most of it starts as a weird idea at night and ends as something you can open in a browser.</p>
+    </div>
+  </section>
+
+  <section id="cube" class="cube" data-scene="dust">
+    <div class="col">
+      <h2 class="ph">solve it with<br>your keyboard.</h2>
+      <p class="ph">each key turns one side. hold shift to turn it back. drag the cube to look around.</p>
+      <div class="keys" id="keys">
+        <button class="key ph" type="button" data-k="a"><b>a</b>left</button>
+        <button class="key ph" type="button" data-k="s"><b>s</b>top</button>
+        <button class="key ph" type="button" data-k="d"><b>d</b>front</button>
+        <button class="key ph" type="button" data-k="j"><b>j</b>right</button>
+        <button class="key ph" type="button" data-k="k"><b>k</b>bottom</button>
+        <button class="key ph" type="button" data-k="l"><b>l</b>back</button>
+      </div>
+      <div class="acts">
+        <button class="btn ph" type="button" id="scramble">scramble</button>
+        <button class="btn ph" type="button" id="solve">solve it for me</button>
+        <button class="btn ph" type="button" id="reverse" aria-pressed="false">reverse</button>
+        <output id="ctime">0.0</output>
+      </div>
+    </div>
+    <canvas id="cubegl" class="ph" aria-label="a rubik's cube you can turn with the keys"></canvas>
+  </section>
+
+  <section id="sync" class="sync" data-scene="dust">
+    <div class="split">
+      <h2 class="ph">gamesync</h2>
+      <p class="ph">a godot plugin. you and your friends open the same game and build it together, live. scenes, files and scripts. drag the box and type in the script to see how it feels.</p>
+    </div>
+    <div class="wins">
+      <div class="win ph">
+        <div class="wbar"><span>your screen</span></div>
+        <div class="stage" id="sa"><div class="node solid" id="aMe"></div><div class="node" id="aFr"></div><span class="who" id="aFrTag">friend</span></div>
+        <textarea id="ca" spellcheck="false" autocomplete="off" aria-label="script, type here"></textarea>
+      </div>
+      <div class="win ph">
+        <div class="wbar"><span>friend's screen</span></div>
+        <div class="stage" id="sb"><div class="node solid" id="bMe"></div><span class="who" id="bMeTag">you</span><div class="node" id="bFr"></div></div>
+        <pre id="cb" aria-hidden="true"></pre>
+      </div>
+    </div>
+    <p class="note">this is a demo running in your browser. the real one runs inside godot.</p>
+    <a class="btn ph" href="https://github.com/nivash-devs/gamesync">get gamesync</a>
+  </section>
+
+  <section id="work" class="work" data-scene="work">
+    <h2 class="ph">things i shipped</h2>
+    <ul id="list"></ul>
+  </section>
+
+  <section id="play" class="play" data-scene="dust">
+    <canvas id="game" class="ph" aria-label="dodge the bugs, a small game"></canvas>
+  </section>
+
+  <section id="term" class="termsec" data-scene="dust">
+    <h2 class="ph">do not type<br>random commands.</h2>
+    <div class="slot" id="slot">
+      <div class="term ph" id="terminal">
+        <div class="wbar"><span>nivash@web</span><button type="button" id="tclose">close</button></div>
+        <div id="out" role="log" aria-live="polite"></div>
+        <label class="prompt"><span id="ps1">~ $</span><input id="cmd" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="terminal command"></label>
+      </div>
+    </div>
+    <div class="chips" id="chips"></div>
+  </section>
+
+  <section id="end" class="end" data-scene="cursors">
+    <h2 class="ph">build with me.</h2>
+    <div class="acts">
+      <a class="btn ph" href="https://instagram.com/n1vash.dev">instagram</a>
+      <a class="btn ph" href="https://github.com/nivash-devs">github</a>
+    </div>
+    <footer><span>nivash</span><span id="clock"></span></footer>
+  </section>
+</main>
+
+<div id="stage" hidden></div>
+<div id="lights" hidden></div>
+<div id="flash" aria-hidden="true"></div>
+<button id="undo" type="button" hidden>put it back</button>
+
+<script src="js/gl.js"></script>
+<script src="js/cube.js"></script>
+<script src="js/site.js"></script>
+<script src="js/fx.js"></script>
+<script src="js/doom.js"></script>
+<script src="js/terminal.js"></script>
+</body>
+</html>
