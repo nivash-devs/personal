@@ -30,6 +30,7 @@
     <a class="ph" href="#sync">gamesync</a>
     <a class="ph" href="#work">work</a>
     <a class="ph" href="#play">play</a>
+    <a class="ph" href="#beat">beat</a>
     <button class="ph" id="slash" type="button">terminal <kbd>/</kbd></button>
   </nav>
 </header>
@@ -96,8 +97,33 @@
     <ul id="list"></ul>
   </section>
 
+  <section id="now" class="now" data-scene="now">
+    <h2 class="ph">last pushed</h2>
+    <div class="spot"><span class="sr" id="since"></span></div>
+    <h2 class="ph">ago.</h2>
+    <ul id="nowlist"></ul>
+  </section>
+
   <section id="play" class="play" data-scene="dust">
     <canvas id="game" class="ph" aria-label="dodge the bugs, a small game"></canvas>
+  </section>
+
+  <section id="beat" class="beat" data-scene="beat">
+    <div class="top">
+      <div>
+        <h2 class="ph">make a beat.</h2>
+        <p class="ph" id="bsay">tap the squares, or drag across them. when it's good, send it to someone. the whole beat lives in the link.</p>
+      </div>
+      <div class="spot"></div>
+    </div>
+    <div class="pads" id="pads" role="group" aria-label="beat grid, arrow keys move around"></div>
+    <div class="acts">
+      <button class="btn ph" type="button" id="bplay" aria-pressed="false">play</button>
+      <button class="btn ph" type="button" id="brand">surprise me</button>
+      <button class="btn ph" type="button" id="bclear">clear</button>
+      <button class="btn ph" type="button" id="bsend">send it to someone</button>
+      <label class="speed ph">speed <input type="range" id="bpm" min="90" max="170" value="132"><output id="bnum">132</output></label>
+    </div>
   </section>
 
   <section id="term" class="termsec" data-scene="dust">
@@ -125,6 +151,7 @@
 <div id="stage" hidden></div>
 <div id="lights" hidden></div>
 <div id="flash" aria-hidden="true"></div>
+<button id="bstop" type="button" hidden>stop the beat</button>
 <button id="undo" type="button" hidden>put it back</button>
 
 <script src="js/gl.js"></script>
@@ -133,5 +160,7 @@
 <script src="js/fx.js"></script>
 <script src="js/doom.js"></script>
 <script src="js/terminal.js"></script>
+<script src="js/beat.js"></script>
+<script src="js/now.js"></script>
 </body>
 </html>

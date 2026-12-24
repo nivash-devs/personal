@@ -149,6 +149,11 @@ NV.fx = { beat: 0, hole: 0, fall: 0, over: null, wave() {}, scene() {}, glyph() 
       k.poly([[160, 70], [440, 70], [424, 230], [360, 330], [330, 344], [330, 420], [270, 420], [270, 344], [240, 330], [176, 230]]); k.box(210, 420, 180, 40, 8); k.box(170, 470, 260, 60, 10); k.line([[300, 130], [300, 260]], 26, 1); k.line([[268, 156], [300, 130]], 24, 1);
     }),
     swap: () => draw((k) => { k.line([[90, 300], [90, 190], [430, 190]], 46); k.poly([[410, 90], [560, 190], [410, 290]]); k.line([[510, 300], [510, 410], [170, 410]], 46); k.poly([[190, 310], [40, 410], [190, 510]]); }),
+    now: () => textShape("...", .01),
+    beat: () => draw((k) => {
+      k.box(120, 10, 360, 580, 34); k.disc(300, 400, 150, 1); k.disc(300, 400, 128); k.disc(300, 400, 92, 1); k.disc(300, 400, 48);
+      k.disc(300, 140, 84, 1); k.disc(300, 140, 64); k.disc(300, 140, 34, 1);
+    }, .07),
     guess: () => draw((k) => { k.box(40, 80, 520, 440, 34); k.box(66, 150, 468, 344, 14, 1); k.g.globalCompositeOperation = "source-over"; k.g.font = "900 330px Geist, Arial"; k.g.textAlign = "center"; k.g.fillText("?", 300, 440); }),
     die: () => solid((u, v, f) => (Math.abs(u) < .93 && Math.abs(v) < .93) && !pips[f].some((p) => (u - p[0]) ** 2 + (v - p[1]) ** 2 < .035)),
   };
@@ -178,6 +183,12 @@ NV.fx = { beat: 0, hole: 0, fall: 0, over: null, wave() {}, scene() {}, glyph() 
     if (scene === "name") return { x: 0, y: H * (m ? .06 : .03) - (r.top) * .55, sc: W * (m ? .47 : .455), al: 1, rx: -NV.mouse.ny * .1, ry: NV.mouse.nx * .16, size: m ? 1.8 : 2.5 };
     if (scene === "boat") return { x: m ? 0 : W * .24, y: (m ? H * .2 : 0) + drift + Math.sin(t * 1.1) * 10, sc: min * (m ? .42 : .43), al: 1, rx: Math.sin(t * .9) * .1, ry: Math.sin(t * .5) * .5, size: 2.3 };
     if (scene === "cursors") return { x: 0, y: H * .17 + drift, sc: min * .36, al: 1, rx: 0, ry: Math.sin(t * .6) * .45, size: 2.1 };
+    const spot = (scene === "now" || scene === "beat") && sect.querySelector(".spot");
+    if (spot) {
+      const b = spot.getBoundingClientRect(), o = { x: b.left + b.width / 2 - W / 2, y: H / 2 - b.top - b.height / 2, al: 1 };
+      if (scene === "now") return { ...o, sc: Math.min(b.width / 2, b.height * get("now").aspect), rx: -NV.mouse.ny * .1, ry: NV.mouse.nx * .16, size: m ? 1.7 : 2.3 };
+      return { ...o, sc: b.height / 2, rx: 0, ry: -.35 + Math.sin(t * .6) * .3, size: m ? 1.4 : 1.9 };
+    }
     if (scene === "work") return { x: m ? W * .12 : W * .27, y: 0, sc: min * (m ? .44 : .38), al: m ? .17 : 1, rx: glyph === "cube" || glyph === "die" ? .5 : 0, ry: glyph === "cube" || glyph === "die" ? t * .7 : Math.sin(t * .8) * .6, size: 2.2 };
     return { x: 0, y: 0, sc: W * .5, al: m ? .13 : .24, rx: 0, ry: Math.sin(t * .05) * .3, size: 1.7 };
   }
@@ -187,6 +198,7 @@ NV.fx = { beat: 0, hole: 0, fall: 0, over: null, wave() {}, scene() {}, glyph() 
     if (!said && !fx.over) morph(get(name === "work" ? glyph : name), 1.35);
   };
   fx.glyph = (g) => { if (g === glyph || !MAKE[g]) return; glyph = g; if (scene === "work" && !said && !fx.over) morph(get(g), .75); };
+  fx.now = (str) => { S.now = textShape(str, .01); if (scene === "now" && !said && !fx.over) morph(S.now, 1.3); };
   fx.say = (str) => { said = textShape(str, .01); morph(said, 1.4); };
   fx.unsay = () => { said = null; fx.over = null; morph(get(scene === "work" ? glyph : scene || "name"), 1.4); };
   fx.toDust = () => morph(get("dust"), 1);

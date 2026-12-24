@@ -96,14 +96,18 @@
   let ac = null, playing = 0;
   NV.audio = () => { ac ||= new (window.AudioContext || window.webkitAudioContext)(); ac.resume(); return ac; };
   NV.phonkOff = () => { const was = playing; if (playing) { playing.out.gain.setTargetAtTime(0, ac.currentTime, .08); clearInterval(playing.id); const o = playing.out; setTimeout(() => o.disconnect(), 700); } playing = 0; return !!was; };
-  NV.phonk = () => {
-    NV.phonkOff(); const c = NV.audio(), out = c.createGain(), comp = c.createDynamicsCompressor(); out.gain.value = .34; out.connect(comp); comp.connect(c.destination);
+  NV.kit = () => {
+    const c = NV.audio(), out = c.createGain(), comp = c.createDynamicsCompressor(); out.gain.value = .34; out.connect(comp); comp.connect(c.destination);
     const nb = c.createBuffer(1, c.sampleRate * .3, c.sampleRate), nd = nb.getChannelData(0); for (let i = 0; i < nd.length; i++) nd[i] = Math.random() * 2 - 1;
     const curve = new Float32Array(257).map((_, i) => Math.tanh((i - 128) / 128 * 5)), dist = c.createWaveShaper(); dist.curve = curve; const dg = c.createGain(); dg.gain.value = .5; dist.connect(dg); dg.connect(out);
     const env = (g, t, a, d) => { g.gain.setValueAtTime(a, t); g.gain.exponentialRampToValueAtTime(.001, t + d); };
     const bass = (t, f, d) => { const o = c.createOscillator(), g = c.createGain(); o.frequency.setValueAtTime(f * 2.4, t); o.frequency.exponentialRampToValueAtTime(f, t + .06); env(g, t, .9, d); o.connect(g); g.connect(dist); o.start(t); o.stop(t + d); };
     const hit = (t, f, a, d) => { const s = c.createBufferSource(), h = c.createBiquadFilter(), g = c.createGain(); s.buffer = nb; h.type = "highpass"; h.frequency.value = f; env(g, t, a, d); s.connect(h); h.connect(g); g.connect(out); s.start(t); s.stop(t + d); };
     const bell = (t, f, a) => { const g = c.createGain(), b = c.createBiquadFilter(); b.type = "bandpass"; b.frequency.value = f * 2; b.Q.value = 1.2; env(g, t, a, .34); for (const r of [1, 1.482]) { const o = c.createOscillator(); o.type = "square"; o.frequency.value = f * r; o.connect(b); o.start(t); o.stop(t + .36); } b.connect(g); g.connect(out); };
+    return { c, out, bass, hit, bell };
+  };
+  NV.phonk = () => {
+    NV.phonkOff(); const { c, out, bass, hit, bell } = NV.kit();
     const root = 46 + Math.random() * 10, sc = [0, 1, 3, 5, 7, 8, 10, 12], hz = (n) => root * 2 ** (n / 12), pick = (a) => a[Math.random() * a.length | 0];
     const riff = Array.from({ length: 16 }, (_, i) => i % 4 === 0 || Math.random() < .55 ? pick(sc) : null), alt = riff.map((n) => n !== null && Math.random() < .35 ? pick(sc) : n), prog = [0, 0, pick([3, 5, -4]), pick([1, -2, 7])], kick = [0, 3, 6, 10, 13].filter((s) => s === 0 || Math.random() < .75);
     const s16 = 60 / 132 / 4 * 1.0; let step = 0, next = c.currentTime + .08; const o = { out };
